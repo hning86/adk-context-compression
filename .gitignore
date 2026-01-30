@@ -1,0 +1,13 @@
+# SQLite databases
+*.sqlite
+*.db
+
+# ADK internal files
+.adk/
+**/__pycache__/
+
+# Environment and Python
+.env
+.venv/
+.python-version
+uv.lock
