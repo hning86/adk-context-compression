@@ -125,14 +125,14 @@ async def run_comparison_test():
 
     # Compacted: Interval=2
     # Use Gemini for summarization
-    summarizer_llm = Gemini(model_name="gemini-2.0-flash")
+    summarizer_llm = Gemini(model_name="gemini-2.5-flash")
     summarizer = LlmEventSummarizer(llm=summarizer_llm)
     compaction_config = EventsCompactionConfig(
         summarizer=summarizer,
-        compaction_interval=5,
+        compaction_interval=3,
         overlap_size=1
     )
-    compacted_history = await run_mode("Compacted (Interval=2)", turns, compaction_config)
+    compacted_history = await run_mode("Compacted (Interval=3)", turns, compaction_config)
 
     # Final Comparison Print
     print("\n\n" + "="*75)

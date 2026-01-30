@@ -11,12 +11,11 @@ retrieve_tool = FunctionTool(func=retrieve_info)
 
 from google.adk.apps import App
 from google.adk.apps.app import EventsCompactionConfig
-from google.adk.apps.compaction import LlmEventSummarizer
-from google.adk.models import Gemini
 
 # 2. Create the agent and equip it with the state tools
 root_agent = Agent(
     name="StateAgent",
+    model="gemini-2.5-flash",
     instruction=(
         "You are a helpful assistant that manages session information.\n"
         "1. Use 'store_info' to explicitly save key facts the user provides about themselves or their context into the session state.\n"
@@ -32,8 +31,7 @@ app = App(
     name="my_agent",
     root_agent=root_agent,
     events_compaction_config=EventsCompactionConfig(
-        summarizer=LlmEventSummarizer(llm=Gemini(model_name="gemini-2.0-flash")),
-        compaction_interval=2,
+        compaction_interval=3,
         overlap_size=1
     )
 )
